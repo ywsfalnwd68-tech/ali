@@ -48,7 +48,7 @@ export default function App() {
   const [showStickyBar, setShowStickyBar] = useState<boolean>(false);
 
   const [imageViewerIndex, setImageViewerIndex] = useState<number | null>(null);
-  const [customPortraitUrl, setCustomPortraitUrl] = useState<string | null>(() => {
+  const [customPortraitUrl] = useState<string | null>(() => {
     try {
       return localStorage.getItem('wiki_ali_custom_portrait');
     } catch {
@@ -653,14 +653,6 @@ export default function App() {
             ) : (
               <WikiArticleContent
                 customPortraitUrl={customPortraitUrl}
-                onUploadPhoto={(dataUrl) => {
-                  setCustomPortraitUrl(dataUrl);
-                  try {
-                    localStorage.setItem('wiki_ali_custom_portrait', dataUrl);
-                  } catch {
-                    // ignore storage quota errors
-                  }
-                }}
                 onOpenImage={(idx = 0) => setImageViewerIndex(idx)}
                 onOpenPreview={(key) => setPreviewKey(key)}
                 onOpenSource={() => setActiveModal('edit')}

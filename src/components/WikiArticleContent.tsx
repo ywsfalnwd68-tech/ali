@@ -6,7 +6,6 @@ import { BiographyPortalIcon, FootballPortalIcon, IraqFlagIcon } from './WikiIco
 
 interface WikiArticleContentProps {
   customPortraitUrl?: string | null;
-  onUploadPhoto: (dataUrl: string) => void;
   onOpenImage: (index?: number) => void;
   onOpenPreview: (key: string) => void;
   onOpenSource: () => void;
@@ -16,7 +15,6 @@ interface WikiArticleContentProps {
 
 export const WikiArticleContent: React.FC<WikiArticleContentProps> = ({
   customPortraitUrl,
-  onUploadPhoto,
   onOpenImage,
   onOpenPreview,
   onOpenSource,
@@ -51,7 +49,6 @@ export const WikiArticleContent: React.FC<WikiArticleContentProps> = ({
         onOpenImage={() => onOpenImage(0)}
         onOpenPreview={onOpenPreview}
         onOpenSource={onOpenSource}
-        onUploadPhoto={onUploadPhoto}
       />
 
       {/* Lead Section */}

@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { Info, Camera } from 'lucide-react';
+import React from 'react';
+import { Info } from 'lucide-react';
 import { ARTICLE_IMAGE_URL } from '../data/articleData';
 import { IraqFlagIcon } from './WikiIcons';
 
@@ -9,7 +9,6 @@ interface WikiInfoboxProps {
   onOpenImage: () => void;
   onOpenPreview: (key: string) => void;
   onOpenSource: () => void;
-  onUploadPhoto: (dataUrl: string) => void;
 }
 
 export const WikiInfobox: React.FC<WikiInfoboxProps> = ({
@@ -18,22 +17,7 @@ export const WikiInfobox: React.FC<WikiInfoboxProps> = ({
   onOpenImage,
   onOpenPreview,
   onOpenSource,
-  onUploadPhoto,
 }) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUploadPhoto(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  };
   return (
     <table
       className="wiki-infobox w-full sm:w-[290px] sm:float-left sm:mr-5 mb-4 clear-left"
@@ -65,22 +49,6 @@ export const WikiInfobox: React.FC<WikiInfoboxProps> = ({
             <div className="text-[12px] text-[var(--wiki-text-subtle)] mt-1.5">
               {imageCaption}
             </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-              aria-label="رفع صورة شخصية لويكيبيديا"
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="no-print mt-1.5 inline-flex items-center gap-1 text-[11px] wiki-link cursor-pointer"
-            >
-              <Camera className="w-3 h-3" />
-              <span>تحديث الصورة الشخصية</span>
-            </button>
           </td>
         </tr>
 
