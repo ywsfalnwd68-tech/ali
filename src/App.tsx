@@ -12,13 +12,13 @@ import { FotmobWordmark } from './components/FotmobIcons';
 import { PLAYER_IMAGE_URL, PLAYER_PROFILE } from './data/aliData';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'kooora' | 'alkass' | 'fotmob'>('kooora');
+  const [activeView, setActiveView] = useState<'kooora' | 'alkass' | 'fotmob'>('alkass');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
-      const saved = localStorage.getItem('fotmob_ali_theme');
-      return saved === 'light' ? 'light' : 'dark';
+      const saved = localStorage.getItem('alkass_ali_theme');
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -48,7 +48,7 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('fotmob_ali_theme', theme);
+      localStorage.setItem('alkass_ali_theme', theme);
     } catch {
       // ignore storage errors
     }
@@ -115,6 +115,10 @@ export default function App() {
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onOpenFotmobProfile={() => {
           setActiveView('fotmob');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenKoooraNews={() => {
+          setActiveView('kooora');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
