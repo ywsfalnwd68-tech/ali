@@ -6,10 +6,12 @@ import { SeasonStatsSection } from './components/SeasonStatsSection';
 import { MatchesSection } from './components/MatchesSection';
 import { NewsAndAboutSection } from './components/NewsAndAboutSection';
 import { SidebarColumn } from './components/SidebarColumn';
+import { AlkassNewsView } from './components/AlkassNewsView';
 import { FotmobWordmark } from './components/FotmobIcons';
 import { PLAYER_IMAGE_URL, PLAYER_PROFILE } from './data/aliData';
 
 export default function App() {
+  const [activeView, setActiveView] = useState<'alkass' | 'fotmob'>('alkass');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = localStorage.getItem('fotmob_ali_theme');
@@ -88,6 +90,19 @@ export default function App() {
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
 
+  if (activeView === 'alkass') {
+    return (
+      <AlkassNewsView
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onOpenFotmobProfile={() => {
+          setActiveView('fotmob');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--fm-bg-page)] text-[var(--fm-text-primary)]">
       <a
@@ -104,35 +119,48 @@ export default function App() {
         onNavigateSection={scrollToSection}
       />
 
-      {/* Breadcrumb Bar */}
-      <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-4 pb-1 flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--fm-text-secondary)]">
+      {/* Breadcrumb Bar + Quick Link to Alkass News */}
+      <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-4 pb-1 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[var(--fm-text-secondary)]">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToSection('hero-section')}
+            className="hover:text-[var(--fm-text-primary)] cursor-pointer"
+          >
+            الرئيسية
+          </button>
+          <span aria-hidden="true">/</span>
+          <button
+            type="button"
+            onClick={() => scrollToSection('stats-section')}
+            className="hover:text-[var(--fm-text-primary)] cursor-pointer"
+          >
+            دوري نجوم العراق
+          </button>
+          <span aria-hidden="true">/</span>
+          <button
+            type="button"
+            onClick={() => scrollToSection('career-section')}
+            className="hover:text-[var(--fm-text-primary)] cursor-pointer"
+          >
+            {PLAYER_PROFILE.club}
+          </button>
+          <span aria-hidden="true">/</span>
+          <span className="text-[var(--fm-text-primary)] font-semibold">
+            {PLAYER_PROFILE.nameAr}
+          </span>
+        </div>
+
         <button
           type="button"
-          onClick={() => scrollToSection('hero-section')}
-          className="hover:text-[var(--fm-text-primary)] cursor-pointer"
+          onClick={() => {
+            setActiveView('alkass');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="text-[12.5px] font-bold text-[var(--fm-accent)] hover:underline cursor-pointer"
         >
-          الرئيسية
+          خبر قنوات الكأس (#109378)
         </button>
-        <span aria-hidden="true">/</span>
-        <button
-          type="button"
-          onClick={() => scrollToSection('stats-section')}
-          className="hover:text-[var(--fm-text-primary)] cursor-pointer"
-        >
-          دوري نجوم العراق
-        </button>
-        <span aria-hidden="true">/</span>
-        <button
-          type="button"
-          onClick={() => scrollToSection('career-section')}
-          className="hover:text-[var(--fm-text-primary)] cursor-pointer"
-        >
-          {PLAYER_PROFILE.club}
-        </button>
-        <span aria-hidden="true">/</span>
-        <span className="text-[var(--fm-text-primary)] font-semibold">
-          {PLAYER_PROFILE.nameAr}
-        </span>
       </div>
 
       {/* Main Two-Column FotMob Layout (848px + 416px proportions) */}
