@@ -7,11 +7,12 @@ import { MatchesSection } from './components/MatchesSection';
 import { NewsAndAboutSection } from './components/NewsAndAboutSection';
 import { SidebarColumn } from './components/SidebarColumn';
 import { AlkassNewsView } from './components/AlkassNewsView';
+import { KoooraNewsView } from './components/KoooraNewsView';
 import { FotmobWordmark } from './components/FotmobIcons';
 import { PLAYER_IMAGE_URL, PLAYER_PROFILE } from './data/aliData';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'alkass' | 'fotmob'>('alkass');
+  const [activeView, setActiveView] = useState<'kooora' | 'alkass' | 'fotmob'>('kooora');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = localStorage.getItem('fotmob_ali_theme');
@@ -90,6 +91,23 @@ export default function App() {
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
 
+  if (activeView === 'kooora') {
+    return (
+      <KoooraNewsView
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onOpenFotmobProfile={() => {
+          setActiveView('fotmob');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenAlkassNews={() => {
+          setActiveView('alkass');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+    );
+  }
+
   if (activeView === 'alkass') {
     return (
       <AlkassNewsView
@@ -151,16 +169,28 @@ export default function App() {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setActiveView('alkass');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="text-[12.5px] font-bold text-[var(--fm-accent)] hover:underline cursor-pointer"
-        >
-          خبر قنوات الكأس (#109378)
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveView('kooora');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-[12.5px] font-bold text-[var(--fm-accent)] hover:underline cursor-pointer"
+          >
+            خبر كووورة (#736809)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveView('alkass');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-[12.5px] font-bold text-[var(--fm-accent)] hover:underline cursor-pointer"
+          >
+            خبر الكأس (#109378)
+          </button>
+        </div>
       </div>
 
       {/* Main Two-Column FotMob Layout (848px + 416px proportions) */}
