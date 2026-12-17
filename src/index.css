@@ -2,49 +2,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --wiki-bg-page: #ffffff;
-  --wiki-bg-surface: #f8f9fa;
-  --wiki-bg-surface-alt: #eaecf0;
-  --wiki-bg-infobox-header: #b0c4de;
-  --wiki-bg-infobox-sub: #d9e6f2;
-  --wiki-bg-infobox-row-label: #f3f5f8;
-  --wiki-bg-navbox-title: #ccccff;
-  --wiki-bg-navbox-group: #ddddff;
-  --wiki-bg-hover: #eaecf0;
-  --wiki-bg-active: #eaf3ff;
-  --wiki-text-base: #202122;
-  --wiki-text-subtle: #54595d;
-  --wiki-text-heading: #000000;
-  --wiki-border-base: #a2a9b1;
-  --wiki-border-subtle: #c8ccd1;
-  --wiki-border-divider: #eaecf0;
-  --wiki-link: #3366cc;
-  --wiki-link-hover: #447ff5;
-  --wiki-link-visited: #795cb2;
-  --wiki-link-active: #3366cc;
+  --fm-bg-page: #f2f4f7;
+  --fm-bg-header: #ffffff;
+  --fm-bg-card: #ffffff;
+  --fm-bg-surface: #f5f5f5;
+  --fm-bg-surface-hover: #eaecef;
+  --fm-bg-input: #f0f0f0;
+  --fm-border: #e6e8ec;
+  --fm-divider: #efefef;
+  --fm-text-primary: #1f1f1f;
+  --fm-text-secondary: #6c6c6c;
+  --fm-text-muted: #989898;
+  --fm-accent: #00985f;
+  --fm-accent-soft: rgba(0, 152, 95, 0.12);
+  --fm-pitch-bg: #f8f9fa;
+  --fm-pitch-lines: #dcdcdc;
+  --fm-pitch-badge-bg: #00985f;
+  --fm-pitch-badge-text: #ffffff;
+  --fm-footer-bg: #ebebeb;
+  --fm-footer-bottom: #e2e2e2;
+  --fm-rating-blue: #14a0ff;
+  --fm-rating-green: #00985f;
+  --fm-rating-orange: #f08022;
+  --fm-rating-red: #dd3636;
 }
 
 .dark {
-  --wiki-bg-page: #101418;
-  --wiki-bg-surface: #1b2026;
-  --wiki-bg-surface-alt: #272d35;
-  --wiki-bg-infobox-header: #263a52;
-  --wiki-bg-infobox-sub: #1f2e40;
-  --wiki-bg-infobox-row-label: #20262e;
-  --wiki-bg-navbox-title: #282c4a;
-  --wiki-bg-navbox-group: #20243d;
-  --wiki-bg-hover: #272d35;
-  --wiki-bg-active: #1a283d;
-  --wiki-text-base: #eaecf0;
-  --wiki-text-subtle: #a2a9b1;
-  --wiki-text-heading: #f8f9fa;
-  --wiki-border-base: #54595d;
-  --wiki-border-subtle: #3b4148;
-  --wiki-border-divider: #272d35;
-  --wiki-link: #88a3e8;
-  --wiki-link-hover: #a7bcf0;
-  --wiki-link-visited: #b59de6;
-  --wiki-link-active: #88a3e8;
+  --fm-bg-page: #000000;
+  --fm-bg-header: #1a1a1a;
+  --fm-bg-card: #1d1d1d;
+  --fm-bg-surface: #262626;
+  --fm-bg-surface-hover: #303030;
+  --fm-bg-input: #2b2b2b;
+  --fm-border: #2c2c2c;
+  --fm-divider: #2b2b2b;
+  --fm-text-primary: #ffffff;
+  --fm-text-secondary: #a4a4a4;
+  --fm-text-muted: #787878;
+  --fm-accent: #61df6e;
+  --fm-accent-soft: rgba(97, 223, 110, 0.14);
+  --fm-pitch-bg: #242424;
+  --fm-pitch-lines: #363636;
+  --fm-pitch-badge-bg: #61df6e;
+  --fm-pitch-badge-text: #111111;
+  --fm-footer-bg: #171717;
+  --fm-footer-bottom: #111111;
+  --fm-rating-blue: #14a0ff;
+  --fm-rating-green: #33c771;
+  --fm-rating-orange: #f08022;
+  --fm-rating-red: #dd3636;
 }
 
 html {
@@ -52,111 +58,41 @@ html {
 }
 
 body {
-  background-color: var(--wiki-bg-page);
-  color: var(--wiki-text-base);
-  font-family: "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fm-bg-page);
+  color: var(--fm-text-primary);
+  font-family: "Cairo", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   direction: rtl;
   text-align: right;
   margin: 0;
   padding: 0;
-  line-height: 1.65;
-  transition: background-color 180ms ease, color 180ms ease;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.wiki-heading-font {
-  font-family: "Amiri", "Linux Libertine", Georgia, Times, serif;
+.fm-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-.wiki-mono {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.wiki-link {
-  color: var(--wiki-link);
-  text-decoration: none;
+.fm-card {
+  background-color: var(--fm-bg-card);
+  border: 1px solid var(--fm-border);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
-.wiki-link:hover {
-  text-decoration: underline;
-  color: var(--wiki-link-hover);
-}
-
-/* Authentic Arabic Wikipedia Infobox2 */
-.wiki-infobox {
-  font-size: 88%;
-  line-height: 1.55em;
-  background-color: var(--wiki-bg-surface);
-  border: 1px solid var(--wiki-border-subtle);
-  color: var(--wiki-text-base);
-  border-collapse: collapse;
-}
-
-.wiki-infobox th,
-.wiki-infobox td {
-  border: 1px solid var(--wiki-border-subtle);
-  padding: 5px 8px;
-  vertical-align: top;
-}
-
-.wiki-infobox-title {
-  background-color: var(--wiki-bg-infobox-header);
-  color: var(--wiki-text-heading);
-  font-size: 130%;
-  font-weight: 700;
-  text-align: center;
-  padding: 7px 10px;
-}
-
-.wiki-infobox-subheader {
-  background-color: var(--wiki-bg-infobox-sub);
-  color: var(--wiki-text-heading);
-  font-weight: 700;
-  text-align: center;
-}
-
-.wiki-infobox-label {
-  background-color: var(--wiki-bg-infobox-row-label);
-  color: var(--wiki-text-base);
-  font-weight: 700;
-  text-align: right;
-  width: 34%;
-}
-
-/* Authentic Wikitable */
-.wikitable {
-  background-color: var(--wiki-bg-surface);
-  color: var(--wiki-text-base);
-  border: 1px solid var(--wiki-border-base);
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: 92%;
-}
-
-.wikitable > thead > tr > th,
-.wikitable > tbody > tr > th {
-  background-color: var(--wiki-bg-surface-alt);
-  color: var(--wiki-text-heading);
-  font-weight: 700;
-  text-align: right;
-  border: 1px solid var(--wiki-border-base);
-  padding: 0.45em 0.7em;
-}
-
-.wikitable > tbody > tr > td,
-.wikitable > tfoot > tr > td,
-.wikitable > tfoot > tr > th {
-  border: 1px solid var(--wiki-border-base);
-  padding: 0.45em 0.7em;
-}
-
-/* Citation highlight on jump */
-.citation-target:target {
-  background-color: var(--wiki-bg-active);
-}
-
-/* Print optimization */
-@media print {
-  .no-print {
-    display: none !important;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
