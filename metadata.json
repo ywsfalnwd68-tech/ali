@@ -1,0 +1,6 @@
+{
+  "name": "علي مثنى حسن - ويكيبيديا",
+  "description": "مقالة ويكيبيديا العربية الكاملة عن لاعب كرة القدم العراقي علي مثنى حسن بتصميم Vector 2022 التفاعلي",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
